@@ -31,6 +31,7 @@
 | REQ-022 | 2026-10-10 | "L자를 모티브로 … favicon … 시안 5개(3개는 L, 2개는 자유)" → "파비콘은 1로 하자" | 세션 지시 | 완료 — `d1cdeed`, `assets/img/favicon.svg`·`favicon-32.png`·`apple-touch-icon.png`. 비교 시트 `mockups/decided/favicon/sheet.png` |
 | REQ-023 | 2026-11-04 | "구글 서치와 네이버서치를 셋팅할거야. 준비해" | 세션 지시 | 완료 — `robots.txt` · `sitemap.xml` · canonical · 네이버 검증 메타(`2b45a29`). 2026-11-04 네이버 소유 확인·사이트맵 제출, 구글 사이트맵 제출 완료(주인님) |
 | REQ-024 | 2026-11-04 | "아래 레퍼런스에 academyfit.leestory.com 도 넣어야 하는데, 어떻게 넣을건지 정리해서 보고해" | 세션 지시 | 완료 — `#development` 행 추가(`p4`), 표기 `AcademyFit`, 카피는 주인님 지시 문장("우리 아이 학원 고민될 때, 1분 진단으로…")과 같은 맥락의 영문 |
+| REQ-034 | 2026-12-20 | IMSU 문구 "확정" · 하단 날짜와 문서 상태 정리 "진행" | 세션 지시 | 반영 — 푸터 "Updated December 2026"·"최근 업데이트: 2026년 12월", IMSU 문구는 그대로 확정, 이 문서와 `docs/design.md`·`docs/BASELINE.md` 의 지난 상태 표기를 실제 결과로 정정 |
 | REQ-033 | 2026-12-19 | "남은일 진행해" — 블로그 안내 파일 3종(`/llms.txt` · `/blog/` · 사이트맵) | 세션 지시 | 반영 — 블로그 32편의 제목·요약·링크만 둔다. 첫 화면 메뉴에는 링크를 넣지 않는다(프로필만, REQ-008). 받은 파일에서 내부 경로 주석을 빼고 다크 모드 글자색을 고쳤다 |
 | REQ-032 | 2026-12-19 | "ga4 수정진행해" | 세션 지시 | 반영 — 관리 화면 게시값이 자동 `page_view` 를 꺼 수집이 0건이던 것을 코드에서 1건 직접 보내게 고침. 관리 화면 `cookie_domain` 은 `none` 으로 게시(옛 값 `leestory.com` 은 쿠키를 하위 도메인까지 넓혔다). 실측 13항목 ✅(`docs/qa/runs/20261219-ga4`) |
 | REQ-031 | 2026-12-19 | "AcademyFit 주소 academyfit.kr로 수정" · "imsu.leestory.com 추가 (사이트 조사해서 설명 달아)" | 세션 지시 | 반영 — AcademyFit 링크·표기를 `academyfit.kr` 로(옛 주소는 301), `IMSU` 행 추가(`p5`, 이름 오름차순), JSON-LD `sameAs` 같은 변경 |
@@ -77,6 +78,7 @@
 | REQ-021 | ADR-0007 보완 | `assets/css/site.css` `h1 span` 규칙 · `mockups/decided/DECISIONS.md` · `docs/design.md` 2026-10-11 절 |
 | REQ-022 | ADR-0005 유지(루트에 두지 않음) | `assets/img/` 3파일 · `index.html` `<link rel="icon">` 3줄 |
 | REQ-023 | ADR-0008 | `robots.txt` · `sitemap.xml` · `index.html` canonical/검증 메타 · `docs/runbook/search-console.md` |
+| REQ-034 | — | `index.html`·`assets/js/site.js` `foot` · `sitemap.xml` · `docs/copy-ko.md` 9-5·10 |
 | REQ-033 | ADR-0012 | `llms.txt` · `blog/index.html` · `sitemap.xml` · `README.md` · `docs/runbook/search-console.md` |
 | REQ-032 | ADR-0009 유지 | `assets/js/site.js` §0 · `tools/ga4-check.mjs`(쿠키 판정 ❌ 구분) · `docs/runbook/analytics.md` §1·§4 |
 | REQ-031 | — | `index.html` `#development`·JSON-LD · `assets/js/site.js` `p5` · `sitemap.xml` · `docs/copy-ko.md` 9-5 · `docs/runbook/incident.md` 점검 목록 · `README.md` · `mockups/decided/dev-imsu-*.png` |
