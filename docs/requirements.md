@@ -17,13 +17,13 @@
 | REQ-008 | 2026-10-10 | "기본 랜딩은 그냥 기존처럼 내 프로필만 표시하고, 진행중인 프로젝트는 별도로 작은 영역에 표기만 해야해" | 세션 지시 | 완료 |
 | REQ-009 | 2026-10-10 | "기존 랜딩페이지를 좀더 고급스럽게 고도화해서 시안 3가지 보고해. 그리고 LS라고 적힌 부분은 빼" | 세션 지시 | LS 제거 완료(e33bcff). 1차 시안 3종은 "기존 틀의 변형"으로 반려 → REQ-011 |
 | REQ-010 | 2026-10-10 | "빌드중인 프로젝트는 4가지로, auto-minutes, omnisecure, archlens, runon 한다" · "프로젝트 거는 링크는 blank로 해 새창또는 새탭으로 뜨게" | 세션 지시 | 완료 (index.html 반영, 시안에도 적용) |
-| REQ-011 | 2026-10-10 | "각각 다른 목표와 관점으로 3가지를 만들어서 보고" · "leestory 라는 키워드 자체를 강조할 필요 없다" · "유명한 개인홈페이지 레퍼런스들을 우선 조사" | 세션 지시 | 완료 — `docs/references.md`, `mockups/old/concept-{dossier,essay,index}.html`(삭제됨), 비평 반영. 채택 대기 |
-| REQ-012 | 2026-10-10 | "프로젝트 4개중 runon은 빼자" · "at home 이라는건 중요하지 않아. 기술적인 것들을 계속 연구하고 개발해 나간다는게 중요" · 톤별 시안 3가지, 첫 화면은 추상 그래픽 · "프로젝트는 계속 추가될 수 있으니 그점도 고려해" | 세션 지시 | 시안 3종(`mockups/old/concept-{signal,clear,journal}.html`) 보고, 채택 대기 |
-| REQ-013 | 2026-10-10 | "B 레이아웃으로 C스타일로 하고 인터랙티브한 요소를 좀더 강조" · "원으로 표현한 이 부분을 IT engineer를 연상되는 추상적인요소로" · "in development는 A 레이아웃으로" · "hero영역의 문구 … 후보 3가지" | 세션 지시 | `mockups/old/concept-blueprint.html` 보고, 카피 후보 3안 제시. 채택 대기 |
-| REQ-014 | 2026-10-10 | "카피는 3번으로 하고... 인터랙티브한 요소는 다른걸로 시안을 5개 정도 만들어서 보고해" | 세션 지시 | 카피 3안 반영. `mockups/interact-{1..5}-*.html` 보고, 채택 대기 |
-| REQ-015 | 2026-10-10 | "in development만 리스트형" · "인터랙티브 1번과 5번에 내 강점에 대한 텍스트를 넣어서" · "5번은 좀더 원구형체처럼" · "둘다 배경도 어울리게" | 세션 지시 | 완료 — 기준 시안·변형 재생성, 채택 대기 |
-| REQ-016 | 2026-10-10 | "레이아웃은 concept-signal.html 스타일은 concept-clear.html 였다" | 세션 지시 | `mockups/decided/final-mesh.html` · `final-globe.html` 보고, 채택 대기 |
-| REQ-017 | 2026-10-10 | "In development는 목록화 되어 있던 시안 journal 처럼 해봐 그리고 mesh에만 적용해" · "한글버전과 영문 버전을 두고 기본을 영문으로" · "전체 사이트를 영문과 국문으로" | 세션 지시 | 완료 — `final-mesh.html` 행 목록, 두 시안 모두 EN 기본 + KO 전환. 채택 대기 |
+| REQ-011 | 2026-10-10 | "각각 다른 목표와 관점으로 3가지를 만들어서 보고" · "leestory 라는 키워드 자체를 강조할 필요 없다" · "유명한 개인홈페이지 레퍼런스들을 우선 조사" | 세션 지시 | 완료 — `docs/references.md`, `mockups/old/concept-{dossier,essay,index}.html`(삭제됨), 비평 반영. 채택 없이 REQ-012 시안으로 이어짐 |
+| REQ-012 | 2026-10-10 | "프로젝트 4개중 runon은 빼자" · "at home 이라는건 중요하지 않아. 기술적인 것들을 계속 연구하고 개발해 나간다는게 중요" · 톤별 시안 3가지, 첫 화면은 추상 그래픽 · "프로젝트는 계속 추가될 수 있으니 그점도 고려해" | 세션 지시 | 시안 3종(`mockups/old/concept-{signal,clear,journal}.html`) 보고 → Signal 레이아웃 + Clear 스타일 채택(ADR-0007) |
+| REQ-013 | 2026-10-10 | "B 레이아웃으로 C스타일로 하고 인터랙티브한 요소를 좀더 강조" · "원으로 표현한 이 부분을 IT engineer를 연상되는 추상적인요소로" · "in development는 A 레이아웃으로" · "hero영역의 문구 … 후보 3가지" | 세션 지시 | `mockups/old/concept-blueprint.html` 보고, 카피 후보 3안 제시 → 카피 3안 채택(REQ-014 · ADR-0007) |
+| REQ-014 | 2026-10-10 | "카피는 3번으로 하고... 인터랙티브한 요소는 다른걸로 시안을 5개 정도 만들어서 보고해" | 세션 지시 | 완료 — 카피 3안 반영. `mockups/old/interact-{1..5}-*.html` 보고 → 1번·5번으로 좁힘(REQ-015) |
+| REQ-015 | 2026-10-10 | "in development만 리스트형" · "인터랙티브 1번과 5번에 내 강점에 대한 텍스트를 넣어서" · "5번은 좀더 원구형체처럼" · "둘다 배경도 어울리게" | 세션 지시 | 완료 — 기준 시안·변형 재생성 → Mesh 채택(REQ-019 · ADR-0007) |
+| REQ-016 | 2026-10-10 | "레이아웃은 concept-signal.html 스타일은 concept-clear.html 였다" | 세션 지시 | `mockups/decided/final-mesh.html` · `final-globe.html` 보고 → Mesh 채택(REQ-019 · ADR-0007) |
+| REQ-017 | 2026-10-10 | "In development는 목록화 되어 있던 시안 journal 처럼 해봐 그리고 mesh에만 적용해" · "한글버전과 영문 버전을 두고 기본을 영문으로" · "전체 사이트를 영문과 국문으로" | 세션 지시 | 완료 — `final-mesh.html` 행 목록, 두 시안 모두 EN 기본 + KO 전환 → Mesh 채택(REQ-019 · ADR-0007) |
 | REQ-018 | 2026-10-10 | "한글 표기 … asis tobe 변경 사항을 보고후 변경" · "hero 영역의 mesh영역은 영문 그대로" · (확정 표 전달) "수정사항 반영해" | 세션 지시 | 완료 — `docs/copy-ko.md`, `tools/gen-final.js` T.ko 확정본, 그래픽 라벨 영문 유지 |
 | REQ-019 | 2026-10-10 | "1. 히어로그래픽은 Mesh로 / 2. 실명은 안 넣는다. leestory.com … 디자인 한번 해봐" · "A로 결정 / 푸시 승인" · "목업 폴더도 결정된것은 … old로" | 세션 지시 | 완료 — index.html 반영, push 승인 획득 |
 | REQ-020 | 2026-10-10 | "Technology is a tool. <줄바꿈> A better…" · "Archlens 설명에 Monolith-to-Microservices … 로 변경" · "Cloud Architect -> Cloud Native Architect 로 변경" | 세션 지시 | 완료 — `a442516` · `0748318` · `34a46a6`, push 승인 획득 |
@@ -37,7 +37,7 @@
 | REQ-031 | 2026-12-19 | "AcademyFit 주소 academyfit.kr로 수정" · "imsu.leestory.com 추가 (사이트 조사해서 설명 달아)" | 세션 지시 | 반영 — AcademyFit 링크·표기를 `academyfit.kr` 로(옛 주소는 301), `IMSU` 행 추가(`p5`, 이름 오름차순), JSON-LD `sameAs` 같은 변경 |
 | REQ-030 | 2026-11-08 | PageSpeed Insights 캡처(모바일 82 · 데스크톱 94, 나머지 100) "검토해서 보고해" → 제안 1(한글 글꼴을 KO 전환 때만)·2(gtag.js 를 `load` 뒤로) → "1, 2, 적용" | 세션 지시 | 완료 — `index.html` 글꼴 `<link>` 에서 Noto Sans KR 제거, `site.js` `ensureKoreanFont()`·`loadTag()` on `load`. 로컬 재현 FCP 1,316→928 ms · LCP 1,784→1,428 ms. GA4 13항목 재측정 ✅(`docs/qa/runs/20261108-ga4-3`). 하지 않은 것: 캐시 10분(GitHub Pages 고정)·gtag.js 크기(Google)·`site.js` 축소(빌드 없음). **2차(2026-11-08, PSI 재측정 82 그대로 → "추천안 승인")**: 히어로 `rise` 키프레임에서 페이드 제거(이동만 유지) + `site.js` `defer`. 로컬 Lighthouse LCP 2,741→1,526 ms(= FCP). "리빌 애니메이션 효과 0" 은 측정 방식 오판이었음(런북 PageSpeed 절). **운영 PSI 결과(11-08 10:57) 모바일 82→97, LCP 4.3→1.5 s. 종료** |
 | REQ-029 | 2026-11-07 | SEO 현황 보고 뒤 "1. 승인 / 2. 넣어 / 3. 개선해" — ① `sitemap.xml` `lastmod` 갱신 ② 공유 미리보기 이미지(`og:image`·`og:type`) ③ 언어 신호·구조화 데이터 보완 | 세션 지시 | 완료 — ① `lastmod` 2026-11-07 ② `assets/img/og.png` 1200×630(국문 안 채택, 영문 안은 `mockups/decided/og/`) + `og:type`·`og:site_name`·`og:image:*`·`twitter:card` ③ `og:locale` ko_KR + alternate en_US, JSON-LD `WebSite`+`Person`(실명·메일 없음, 페이지에 있는 값만). `<html lang>` 은 기본 화면이 EN 이라 그대로 두고 언어 전환 시 JS 가 바꾼다(기존 동작) |
-| REQ-028 | 2026-11-07 | OmniSecure 스캔 결과 캡처(INFO 외부 접점 1 · LOW CORS `*` · MEDIUM X-Frame-Options 누락 · LOW X-Content-Type-Options 누락 · MEDIUM HSTS 누락) → A(수용+ADR)·B(Cloudflare 전치)·C(호스팅 이전) 보고 → "A안 수용" | 세션 지시 | 완료(`5cc4d1a` push) — ADR-0010, BASELINE `❌ + ADR`, 규약 예외 E-13 등록 요청 `!exchange` 송부 |
+| REQ-028 | 2026-11-07 | OmniSecure 스캔 결과 캡처(INFO 외부 접점 1 · LOW CORS `*` · MEDIUM X-Frame-Options 누락 · LOW X-Content-Type-Options 누락 · MEDIUM HSTS 누락) → A(수용+ADR)·B(Cloudflare 전치)·C(호스팅 이전) 보고 → "A안 수용" | 세션 지시 | 완료(`5cc4d1a` push) — ADR-0010, BASELINE `❌ + ADR`, 규약 예외 E-13 등재됨 |
 | REQ-027 | 2026-11-07 | 네이버 서치어드바이저 URL 진단 캡처(사이트 제목·설명·OG 제목 ! — 40자·80자·40자 초과) "이런 지적에 대해서도 보완하자. 일단 제목과 설명을 한글로 적어야 할듯하다" | 세션 지시 | 완료(`62aa205` push) — 정적 `<title>`·`og:title` = "leestory \| 클라우드 네이티브 아키텍트 · AI 엔지니어"(35자), `description` = 기존 국문 설명(74자), `og:description` = "도구는 계속 바뀌어도 목표는 변하지 않습니다."(25자). 화면 언어별 탭 제목은 JS 가 계속 바꾼다(EN 화면 = 영문 제목) |
 | REQ-026 | 2026-11-07 | "GA4 점검하고 설정해" + "내 2차 도메인들의 트래픽은 제외하고 오로지 www.leestory.com, leestory.com 으로만 들어오는 트래픽을 재려면" + "데이터 필터 … 이쪽 설정은 필요 없나?" | 세션 지시(화면 캡처: Google 태그 `GTM-TPNTDVR2`, 측정 ID `G-TX4SCQ4QYE`, 스트림 `Leestory.com Web`) | 완료 — 1차 `62aa205`(스위치 꺼짐) push, 주인님 관리 화면 조치 뒤 2차 실측 13항목 ✅(`docs/qa/runs/20261107-ga4-2`) → `enabled: true` 2차 커밋. 2차 도메인 제외는 태그 미설치 + 호스트 조건 + host-only 쿠키로, 데이터 필터는 내부 IP 용으로만(`docs/runbook/analytics.md` §5) |
 | REQ-025 | 2026-11-04 | "개발중인 부분에 대해서 정렬은 서비스명칭으로 오름차순으로 정리해" | 세션 지시 | 완료 — AcademyFit · ArchLens · Auto-Minutes · OmniSecure 순. 규칙은 `docs/design.md` 항목 추가 절 |
@@ -70,10 +70,10 @@
 | REQ-007 | ADR-0005 · ADR-0001 개정 | `assets/css/site.css` · `mockups/` · `tools/serve.js` · `README.md` 디렉토리 표 |
 | REQ-008 | ADR-0006 | `index.html` `#projects` · `assets/css/site.css` 마지막 절 · `docs/design.md` |
 | REQ-009 | — | 반려(파일 삭제) |
-| REQ-011 | — (채택 후 ADR) | `docs/references.md` · `mockups/old/concept-*.html` + 1280/390 스크린샷 · `docs/design.md` 콘셉트 표 |
-| REQ-012 | — (채택 후 ADR) | `mockups/old/concept-signal.html` · `concept-clear.html` · `concept-journal.html` + 1280/390 스크린샷 · `docs/design.md` 3차 표 |
-| REQ-013 | — (채택 후 ADR) | `mockups/old/concept-blueprint.html` + 1280/390/copy1~3 스크린샷 · `docs/design.md` 4차 절 |
-| REQ-014 | — (채택 후 ADR) | `mockups/old/interact-*.html` + 스크린샷 · `tools/old/gen-interact.js` · `docs/design.md` 인터랙션 표 |
+| REQ-011 | — (REQ-012 로 이어짐) | `docs/references.md` · `mockups/old/concept-*.html` + 1280/390 스크린샷 · `docs/design.md` 콘셉트 표 |
+| REQ-012 | ADR-0007 | `mockups/old/concept-signal.html` · `concept-clear.html` · `concept-journal.html` + 1280/390 스크린샷 · `docs/design.md` 3차 표 |
+| REQ-013 | ADR-0007 | `mockups/old/concept-blueprint.html` + 1280/390/copy1~3 스크린샷 · `docs/design.md` 4차 절 |
+| REQ-014 | ADR-0007 | `mockups/old/interact-*.html` + 스크린샷 · `tools/old/gen-interact.js` · `docs/design.md` 인터랙션 표 |
 | REQ-020 | — | `index.html` 신조 `span` 2개 · `assets/js/site.js` `creed_a`/`creed_b`·`p3`·`title`/`eyebrow` |
 | REQ-021 | ADR-0007 보완 | `assets/css/site.css` `h1 span` 규칙 · `mockups/decided/DECISIONS.md` · `docs/design.md` 2026-10-11 절 |
 | REQ-022 | ADR-0005 유지(루트에 두지 않음) | `assets/img/` 3파일 · `index.html` `<link rel="icon">` 3줄 |

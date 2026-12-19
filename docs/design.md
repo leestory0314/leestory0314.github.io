@@ -37,7 +37,7 @@
 - CSS 는 건드릴 필요 없다. 행 목록이라 행이 늘어도 레이아웃이 같다.
 - 확인: `node tools/serve.js` → 1280·390 을 EN·KO 로 찍어 `mockups/decided/` 에 둔다. 호스트는 `curl -I` 로 200.
 
-## 콘셉트 시안 (2026-10-10 3차, 채택 대기)
+## 콘셉트 시안 (2026-10-10 3차, Signal 레이아웃 + Clear 스타일 채택 — ADR-0007)
 1차(기존 틀 변형)와 2차(레퍼런스식 미니멀)는 "전문가답지도 고급스럽지도 않다"로 반려됐다. 3차는 주인님이 고른 **세 톤에 하나씩**, 첫 화면은 **코드로 그린 추상 그래픽**, 메시지는 "집에서 운영"이 아니라 **기술을 계속 연구하고 개발해 나간다**로 잡았다.
 
 공통: 프로필 우선, 프로젝트는 아래쪽 작은 영역에 링크만(새 탭, ↗, 스크린리더 문구), 목록은 `auto-fill` 격자나 행 목록이라 **항목이 늘어도 그대로 흐른다**(개수를 문구에 박지 않는다). `leestory` 는 작은 도메인 표기뿐, 사진 없음, `:focus-visible`, 메타 설명·og 태그, `prefers-reduced-motion` 존중.
@@ -73,7 +73,7 @@
 ### 히어로 카피 확정 (2026-10-10)
 주인님이 **3안(관점)** 을 택했다. 헤드라인 "The tool keeps changing. The goal doesn’t." / 리드 "So I keep studying what changes and building what holds up: cloud platforms, AI systems, and products that put both to work for the people who need them." `concept-blueprint.html` 에 반영했고 카피 전환 버튼은 제거했다.
 
-### 스테이지 인터랙션 후보 5안 (2026-10-10, 채택 대기) — `mockups/old/interact-*.html`
+### 스테이지 인터랙션 후보 5안 (2026-10-10, 1번 계열 Mesh 채택 — ADR-0007) — `mockups/old/interact-*.html`
 `tools/old/gen-interact.js` 가 `concept-blueprint.html` 을 바탕으로 스테이지만 바꿔 생성한다(`node tools/gen-interact.js .`). 모두 `prefers-reduced-motion` 에서 정지하고, `#static` 해시로 완료 상태를 찍는다.
 
 | # | 파일 | 그래픽 | 사용자가 하는 것 | 기술 | 연상 |
@@ -98,7 +98,7 @@
 - 레이아웃(Signal): 투명 헤더 → 왼쪽 정렬 히어로(역할 줄 · 두 줄 헤드라인 · 리드 · Focus/In development/Contact 메타) + 오른쪽 그래픽 → 4열 카드 → 두 열 신조 박스 → 촘촘한 프로젝트 카드(auto-fill) → 푸터.
 - 스타일(Clear): 흰 바탕 `#fff`/`#f5f5f7`, 먹색 `#1d1d1f`, 파랑 `#0a58e0`, Manrope 700 제목 + Inter, 둥근 모서리 16–22px, 부드러운 그림자, 헤어라인 `#e5e5ea`.
 - 카피: 3안 확정("The tool keeps changing. The goal doesn’t."). 프로젝트는 Auto-Minutes · OmniSecure · ArchLens, 늘어나면 자동으로 흐름.
-- 히어로 그래픽(두 판, 선택 대기): **Mesh** = 포인터에 반응하는 노드망, 허브 6개에 강점 라벨(호버 시 보조 한 줄). **Globe** = 흰 구체(음영·광택·경위선·후광), 파란 점 720개, 강점 6개 지시선 라벨, 드래그 회전·자전. 둘 다 `prefers-reduced-motion` 에서 정지, `#static` 캡처 모드.
+- 히어로 그래픽(두 안, 아래에서 Mesh 채택): **Mesh** = 포인터에 반응하는 노드망, 허브 6개에 강점 라벨(호버 시 보조 한 줄). **Globe** = 흰 구체(음영·광택·경위선·후광), 파란 점 720개, 강점 6개 지시선 라벨, 드래그 회전·자전. 둘 다 `prefers-reduced-motion` 에서 정지, `#static` 캡처 모드.
 - 생성기: `tools/gen-final.js` (`node tools/gen-final.js .`). 채택 시 해당 HTML 을 `index.html`/`assets/css/site.css` 로 옮기고 시안·생성기를 정리한다.
 
 ### 2026-10-10 추가 반영
