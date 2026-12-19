@@ -10,9 +10,11 @@
 | `ANALYTICS.enabled === false` (기본) | gtag.js 를 **요청하지 않는다**. 외부 요청 0. 푸터에는 "모든 방문자에게 꺼져 있습니다" 만 보인다 |
 | `location.hostname !== 'leestory.com'` | 요청하지 않는다. 로컬 미리보기(`127.0.0.1`)·2차 도메인은 켜져 있어도 0 (`www.` 는 GitHub Pages 가 301 로 apex 로 보낸다) |
 | `localStorage.ga_optout === '1'` (푸터 끄기 버튼) | 요청하지 않고 `window['ga-disable-G-TX4SCQ4QYE'] = true` |
-| 셋 다 통과 | `gtag('set')` 으로 정리한 값(경로만 · 제목=경로 · 참조=외부는 출처만 · 광고 신호 false · 쿠키 host-only 60일) → `gtag('config')` → gtag.js 1회 로드(**`load` 이벤트 뒤**, 2026-11-08 — 첫 화면 그리기와 경쟁하지 않게. 쌓인 호출은 도착 후 그대로 처리된다) → `page_view` 1건 |
+| 셋 다 통과 | `gtag('set')` 으로 정리한 값(경로만 · 제목=경로 · 참조=외부는 출처만 · 광고 신호 false · 쿠키 host-only 60일) → `gtag('config')` → `gtag('event', 'page_view')`(2026-12-19, 아래 🔴) → gtag.js 1회 로드(**`load` 이벤트 뒤**, 2026-11-08 — 첫 화면 그리기와 경쟁하지 않게. 쌓인 호출은 도착 후 그대로 처리된다) → `page_view` 1건 |
 
 - 🔴 **쿠키 설정(`cookie_domain` · `cookie_expires` · `cookie_update` · `cookie_flags`)은 `gtag('set', …)` 으로만 먹는다.** `gtag('config', ID, {…})` 에 넣으면 이 Google 태그는 무시한다(2026-11-07 실측: config 는 `.leestory.com` 400일, set 은 `leestory.com` host-only 60일). 옮기지 않는다.
+- 🔴 **관리 화면의 태그 '구성 설정' 에 게시된 값은 코드의 `set` 도 덮어쓴다.** 2026-11-17 전에 5값(`send_page_view=false` · `cookie_domain` · `cookie_expires` · `allow_*` 2개)이 게시된 뒤 자동 `page_view` 가 꺼져 **수집이 0건**이 됐다(2026-12-19 실측 확인). 그래서 `page_view` 는 코드가 직접 1건 보낸다. `send_page_view` 행을 지우면 2건이 되므로 **코드 줄과 같이** 바꾼다.
+- 🔴 **`cookie_domain` 은 `none` 이어야 한다.** `leestory.com` 으로 게시하면 쿠키가 `.leestory.com` 이 되어 하위 도메인 전체로 나간다(2026-12-19 실측). `none` 또는 행 삭제 둘 다 host-only 로 돌아오는 것을 태그 응답을 바꾼 모의 실측으로 확인했다.
 - 처리 고지(행태정보 수집·거부 방법·국외 이전 표)는 푸터 `<details id="privacy">` 안에 EN/KO 로 있다. 루트에 새 파일을 만들지 않는 규칙(ADR-0005) 때문에 별도 `privacy.html` 을 두지 않았다.
 - CSP 는 `<meta http-equiv="Content-Security-Policy">` 한 줄(GitHub Pages 는 응답 헤더를 못 바꾼다). 허용 출처는 자체 + Google Fonts + `www.googletagmanager.com` + `*.google-analytics.com` + `*.analytics.google.com` 뿐. 인라인 스크립트는 기존 1개(`classList.add('js')`)를 sha256 해시로 허용했고 **늘리지 않는다** — 그 한 줄을 바꾸면 해시도 다시 계산한다(`printf '%s' "<스크립트 본문>" | openssl dgst -sha256 -binary | openssl base64`).
 
@@ -35,7 +37,7 @@
 - 판정 13항목: 표준 8-3 · 8-5 · 8-6(5) · 8-7(3) · 8-8 + 호스트 조건 + 쿠키 host-only. 하나라도 ❌ 면 켜지 않는다.
 
 - 도구는 저장소의 `enabled` 값과 무관하게 시나리오마다 켜짐/꺼짐을 맞춘다(2026-11-08 수정). 그 전 버전은 저장소가 `true` 이면 8-5 가 틀리게 ❌ 로 나왔다.
-- 실행 기록: `docs/qa/runs/20261107-ga4`(1차) · `20261107-ga4-2`(2차, 켜기 직전) · `20261108-ga4-3`(지연 로드 뒤).
+- 실행 기록: `docs/qa/runs/20261107-ga4`(1차) · `20261107-ga4-2`(2차, 켜기 직전) · `20261108-ga4-3`(지연 로드 뒤) · `20261219-ga4`(4차, 수집 0건 수정 뒤).
 
 ## 4. 관리 화면 (주인님만 — 🌐 analytics.google.com)
 
@@ -44,6 +46,7 @@
 | 8-2 | 관리 → 데이터 수집 및 수정 → 데이터 수집 | Google 신호 **끔** · 광고 개인화(모든 지역) **끔** · 사용자 제공 데이터 수집 **끔** | 켜져 있으면 코드와 무관하게 수집 |
 | 8-3 | 관리 → 데이터 스트림 → 스트림 → **Google 태그 → 태그 설정 구성** | 사용자 제공 데이터 기능 허용 **끔**(이메일·전화·이름·주소 자동 감지 전부 해제) · **자동 이벤트 감지 관리** 6개 전부 **끔** | 코드와 별개 스위치. 태그가 화면의 값을 스스로 찾아 보낸다 |
 | 8-3 | 같은 스트림 → **향상된 측정** | 톱니 → 스크롤 · 이탈 클릭 · 사이트 검색 · 양식 상호작용 · 동영상 · 파일 다운로드 **끔**, 페이지 조회수 → 고급 → "브라우저 기록 이벤트 기반 페이지 변경" **해제** | 실 원문에 `vtp_enableScroll`·`vtp_enableOutboundClick` 로 남는다(2026-11-07 ❌ 였던 2개) |
+| 8-6 | 🌐 tagmanager.google.com → `Google Analytics G-TX4SCQ4QYE` 태그 → **구성 설정** | `send_page_view`=`false` · `cookie_domain`=**`none`** · `cookie_expires`=`5184000` · `allow_google_signals`=`false` · `allow_ad_personalization_signals`=`false` → 제출·게시 | 게시된 값이 코드보다 우선한다(§1 🔴) |
 | 8-4 | 관리 → 데이터 설정 → 데이터 보관 | 이벤트 데이터 **2개월**, "새 활동 시 재설정" **끔** | 푸터에 적은 보유 기간과 같게 |
 | 8-4 | 관리 → 계정 → 계정 세부정보 → 데이터 공유 설정 | **모두 끔** | 최소 |
 | 8-4 | 관리 → 계정 → 데이터 처리 약관 | **수락** | 위탁 전제 |

@@ -72,6 +72,9 @@
     });
     gtag('js', new Date());
     gtag('config', ANALYTICS.id);
+    // The published tag settings turn the automatic page_view off (send_page_view=false, 2026-11-17),
+    // so the one page_view is sent here. If that setting is ever removed, drop this line or views count twice.
+    gtag('event', 'page_view');
 
     // The tag script is fetched only after the page has finished loading, so it never
     // competes with the first paint. Queued dataLayer calls are replayed when it arrives.

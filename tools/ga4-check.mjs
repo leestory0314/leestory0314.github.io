@@ -156,7 +156,7 @@ const verdict = {
   '8-7 토글 → 저장 + ga-disable': results.toggle.state.optOut === '1' && results.toggle.state.disabled ? '✅' : '❌',
   '8-7 CSP 위반 0': Object.values(results).filter((r) => r.csp).every((r) => r.csp.length === 0) ? '✅' : '❌',
   '호스트 조건: 2차 도메인 요청 0': results.otherHost.gtagLoaded + results.otherHost.hits.length === 0 ? '✅' : '❌',
-  '쿠키 host-only(leestory.com, 앞에 점 없음)': en.cookies.length > 0 && en.cookies.every((c) => c.domain === 'leestory.com') ? '✅' : `⬜ ${JSON.stringify(en.cookies)}`
+  '쿠키 host-only(leestory.com, 앞에 점 없음)': en.cookies.length > 0 && en.cookies.every((c) => c.domain === 'leestory.com') ? '✅' : `${en.cookies.length ? '❌' : '⬜'} ${JSON.stringify(en.cookies)}`
 };
 const out = { at: new Date().toISOString(), gaId: GA_ID, verdict, results };
 const text = JSON.stringify(out, null, 1);
