@@ -7,7 +7,8 @@
 | 파일 | 역할 |
 |---|---|
 | `robots.txt` | 전체 허용, `docs/`·`mockups/`·`tools/` 수집 제외, 사이트맵 위치 |
-| `sitemap.xml` | `/` 한 줄. 사이트를 바꾼 커밋 날짜로 `lastmod` 손 갱신 |
+| `sitemap.xml` | `/` · `/blog/` 두 줄. 사이트를 바꾼 커밋 날짜로 `lastmod` 손 갱신 |
+| `llms.txt` | 블로그 글 목록 안내문. 루트에만 둘 수 있다(ADR-0012) |
 | `index.html` `<link rel="canonical">` | 정규 URL `https://leestory.com/` |
 | `index.html` `<meta name="google-site-verification">` | 없음 — 2026-11-04 주인님 "완료"(기존 방식으로 소유 확인됨, 태그 불요). 콘솔이 태그를 요구하면 그때 추가 |
 | `index.html` `<meta name="naver-site-verification">` | 반영(2026-11-04) |
@@ -42,6 +43,7 @@
 ## 유지
 - 페이지를 바꿔 push 할 때 `sitemap.xml` `lastmod` 를 같은 커밋에서 갱신한다.
 - 프로젝트 서브도메인(`am`·`omni`·`archlens`)은 각자 자기 콘솔 속성이다. 이 사이트맵에 넣지 않는다.
+- `llms.txt` · `blog/index.html` 은 블로그 글이 늘면 블로그 쪽이 새로 만들어 넘겨 준다. 받을 때 ① 내부 경로·주석이 없는지 ② 다크 모드 링크 색 ③ 링크 전부 200 ④ 두 파일의 글 수가 같은지 보고, `sitemap.xml` `/blog/` 의 `lastmod` 를 올린다.
 - 검증 메타 태그·`robots.txt`·`sitemap.xml` 을 지우면 소유 확인·수집이 끊긴다. `CNAME`·`ads.txt` 와 같은 급으로 다룬다.
 
 ## 하지 않을 것

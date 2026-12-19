@@ -9,7 +9,8 @@
 ## 디렉토리
 | 자리 | 무엇 |
 |---|---|
-| `/` (루트) | GitHub Pages·검색 엔진이 읽는 파일만: `index.html` · `CNAME` · `ads.txt` · `robots.txt` · `sitemap.xml` |
+| `/` (루트) | GitHub Pages·검색 엔진이 읽는 파일만: `index.html` · `CNAME` · `ads.txt` · `robots.txt` · `sitemap.xml` · `llms.txt` |
+| `blog/` | 블로그 글 모음 페이지(`/blog/`) |
 | `assets/` | 스타일(`css/site.css`)·이미지 |
 | `docs/` | 요건·결정·규칙·런북·디자인 문서 |
 | `mockups/` | 확인용 스크린샷·목업 |
@@ -24,6 +25,7 @@
 | `CNAME` | 사용자 지정 도메인. 지우지 않는다 |
 | `ads.txt` | AdSense 소유 확인. 지우지 않는다 |
 | `robots.txt` · `sitemap.xml` | 검색 엔진 수집 규칙·페이지 목록. 루트에만 둘 수 있다(ADR-0008) |
+| `llms.txt` · `blog/index.html` | 블로그 글 32편의 제목·요약·링크(본문 없음). 블로그 쪽에서 만들어 넘겨 준 파일이다(ADR-0012) |
 | `docs/design.md` | 시각 언어와 항목 추가 방법 |
 | `docs/requirements.md` | 요건(REQ)·결정(ADR) 추적표 |
 | `docs/runbook/` | 배포·장애·검색 콘솔·방문 통계 런북 |
