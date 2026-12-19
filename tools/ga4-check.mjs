@@ -8,7 +8,6 @@ import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tmpdir } from 'node:os';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -87,7 +86,7 @@ async function run(browser, name, { enabled, optOut, host = 'leestory.com', path
   return log;
 }
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: join(tmpdir(), 'ga4-check-profile-' + Date.now()), args: ['--no-first-run', '--disable-extensions'] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-first-run', '--disable-extensions'] });
 const results = {};
 try {
   // 8-5: 스위치 꺼짐(저장소 그대로) — 외부 요청 0
